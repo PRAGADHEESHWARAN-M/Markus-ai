@@ -1,0 +1,8 @@
+{
+  "apps": {
+    "notepad": { "command": "notepad.exe" },
+    "calculator": { "command": "calc.exe" },
+    "vscode": { "command": "code", "args": [] }
+  },
+  "organizeRoots": ["~/Downloads"]
+}

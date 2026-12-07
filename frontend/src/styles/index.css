@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-obsidian text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(60rem 40rem at 50% -10%, rgba(84,37,168,0.28), transparent 60%),
+      radial-gradient(40rem 30rem at 100% 100%, rgba(135,75,255,0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  :focus-visible { outline: 2px solid #B99AFF; outline-offset: 2px; border-radius: 8px; }
+  ::selection { background: #5425A8; }
+  * { scrollbar-width: thin; scrollbar-color: #2b2342 transparent; }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/[0.07] backdrop-blur-xl;
+    background: linear-gradient(145deg, rgba(25,21,38,0.82), rgba(18,16,28,0.72));
+  }
+  .btn-violet {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-ink
+           transition hover:shadow-glow-sm disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none;
+    background: linear-gradient(135deg, #5425A8, #874BFF);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2 text-sm
+           text-ink-dim transition hover:border-violet-electric/50 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-dim transition hover:bg-white/5 hover:text-ink;
+  }
+  .nav-link.active { @apply bg-violet-deep/30 text-ink shadow-glow-sm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-obsidian-2/80 px-3 py-2.5 text-sm text-ink placeholder:text-ink-dim
+           transition focus:border-violet-electric/70 focus:outline-none disabled:opacity-50;
+  }
+  .chip { @apply inline-flex items-center rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] text-ink-dim; }
+  .md { @apply text-sm leading-relaxed; overflow-wrap: anywhere; }
+  .md > * + * { @apply mt-3; }
+  .md ul { @apply list-disc pl-5; }
+  .md ol { @apply list-decimal pl-5; }
+  .md a { @apply text-violet-neon underline underline-offset-2; }
+  .md h1, .md h2, .md h3 { @apply font-display font-semibold; }
+  .md code:not(pre code) { @apply rounded bg-white/10 px-1.5 py-0.5 text-[0.85em]; }
+  .md pre { @apply overflow-x-auto rounded-xl border border-white/10 bg-obsidian p-3 text-xs; }
+  .md table { @apply w-full border-collapse text-xs; }
+  .md th, .md td { @apply border border-white/10 px-2 py-1 text-left; }
+  .md blockquote { @apply border-l-2 border-violet-electric/60 pl-3 text-ink-dim; }
+}
