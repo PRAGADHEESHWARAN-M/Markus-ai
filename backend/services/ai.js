@@ -30,10 +30,20 @@ async function* sseLines(res) {
   }
 }
 
-async function failFrom(res) {
+async function failFrom(res, provider) {
   let detail = ''
-  try { detail = (await res.text()).slice(0, 300) } catch { /* ignore */ }
-  throw new HttpError(502, `AI provider returned ${res.status}. ${detail}`.trim(), 'AI_PROVIDER_ERROR')
+  try {
+    const body = await res.json()
+    detail = body?.error?.message || body?.message || ''
+  } catch { /* Some compatible providers return non-JSON errors. */ }
+  if (res.status === 401) {
+    const keyName = provider === 'anthropic' ? 'ANTHROPIC_API_KEY' : 'OPENAI_API_KEY'
+    const secret = provider === 'anthropic' ? env.anthropic.key : env.openai.key
+    const safeDetail = typeof detail === 'string' ? (secret ? detail.replaceAll(secret, '[redacted]') : detail).slice(0, 300) : ''
+    const reason = safeDetail ? ` Provider says: ${safeDetail}` : ''
+    throw new HttpError(502, `${provider} rejected its API key (401). Check ${keyName} in the backend environment, confirm it belongs to the selected provider and is active, then restart or redeploy.${reason}`, 'AI_PROVIDER_AUTH_ERROR')
+  }
+  throw new HttpError(502, `AI provider (${provider}) returned ${res.status}.${detail ? ` ${detail.slice(0, 300)}` : ''}`, 'AI_PROVIDER_ERROR')
 }
 
 /** Streams text deltas from the chosen provider. API keys never leave the server. */
@@ -44,7 +54,7 @@ export async function* streamChat({ provider, system, messages, signal }) {
       headers: { 'content-type': 'application/json', 'x-api-key': env.anthropic.key, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({ model: env.anthropic.model, max_tokens: 2048, system, messages, stream: true }),
     })
-    if (!res.ok) await failFrom(res)
+    if (!res.ok) await failFrom(res, provider)
     for await (const data of sseLines(res)) {
       let j; try { j = JSON.parse(data) } catch { continue }
       if (j.type === 'content_block_delta' && j.delta?.type === 'text_delta') yield j.delta.text
@@ -58,7 +68,7 @@ export async function* streamChat({ provider, system, messages, signal }) {
       headers: { 'content-type': 'application/json', authorization: `Bearer ${env.openai.key}` },
       body: JSON.stringify({ model: env.openai.model, stream: true, messages: [{ role: 'system', content: system }, ...messages] }),
     })
-    if (!res.ok) await failFrom(res)
+    if (!res.ok) await failFrom(res, provider)
     for await (const data of sseLines(res)) {
       if (data === '[DONE]') return
       let j; try { j = JSON.parse(data) } catch { continue }

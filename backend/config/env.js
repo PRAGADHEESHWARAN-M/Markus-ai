@@ -16,6 +16,12 @@ export const env = {
     model: process.env.OPENAI_MODEL || '',
     baseUrl: (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, ''),
   },
+  vapi: {
+    privateKey: process.env.VAPI_PRIVATE_KEY || '',
+    assistantId: process.env.VAPI_ASSISTANT_ID || '',
+    phoneNumberId: process.env.VAPI_PHONE_NUMBER_ID || '',
+    webhookBaseUrl: (process.env.WEBHOOK_BASE_URL || '').replace(/\/$/, ''),
+  },
   search: { provider: process.env.SEARCH_PROVIDER || 'tavily', key: process.env.SEARCH_API_KEY || '' },
 }
 

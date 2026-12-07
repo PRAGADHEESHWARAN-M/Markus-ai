@@ -14,9 +14,11 @@ import parse from './parse.js'
 import settings from './settings.js'
 import automation from './automation.js'
 import stats from './stats.js'
+import calling, { callingWebhook } from './calling.js'
 
 const api = Router()
 api.use('/auth', auth)
+api.use('/calling/webhooks', callingWebhook)
 
 const guarded = Router()
 guarded.use(requireAuth)
@@ -26,6 +28,7 @@ guarded.use('/search', search)
 guarded.use('/parse', parse)
 guarded.use('/settings', settings)
 guarded.use('/automation', automation)
+guarded.use('/calling', calling)
 guarded.use('/stats', stats)
 guarded.use('/memories', crudRouter({ Model: Memory, create: memoryCreate, update: memoryUpdate, filters: ['category'] }))
 guarded.use('/notes', crudRouter({ Model: Note, create: noteCreate, update: noteUpdate }))

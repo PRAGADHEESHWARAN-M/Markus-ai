@@ -19,6 +19,7 @@ markus-ai/
 | Web search | Tavily or Brave Search API key |
 | Open desktop apps, organise files | Desktop companion running on your computer |
 | Voice | A browser with the Web Speech API (Chrome/Edge/Safari). Chrome and Edge send microphone audio to their speech service |
+| Phone calls | Vapi private API key, configured assistant and phone number IDs |
 
 Without a key, that feature shows as "not configured" in the UI. Nothing is simulated.
 
@@ -43,6 +44,18 @@ MARKUS_COMPANION_TOKEN=<token from Settings> npm start
 ```
 The companion only runs apps listed in its own config (no shell) and only organises folders under `organizeRoots`.
 
+## Phone companion (Vapi)
+The Calling Center can initiate real outbound calls to a phone number only after explicit consent and a successful spoken-code ownership verification. Calls use the configured Vapi assistant and phone number; Vapi handles the live voice conversation, speech recognition and synthesis. Phone calls run from the backend and do not depend on the desktop companion.
+
+Set these backend environment variables (never add the private key to frontend settings):
+
+- `VAPI_PRIVATE_KEY`: Vapi private API key
+- `VAPI_ASSISTANT_ID`: assistant configured in Vapi for voice conversation
+- `VAPI_PHONE_NUMBER_ID`: outbound-capable phone number configured in Vapi
+- `WEBHOOK_BASE_URL`: public HTTPS origin of this backend, used for per-call status webhooks
+
+The assistant should support the preferred language and may use `{{preferredLanguage}}` in its prompt. Use Vapi's dashboard to configure its transcriber, voice, interruption behavior, and language support. The server sends a per-call, random-token status webhook URL to Vapi; `WEBHOOK_BASE_URL` must be a publicly reachable HTTPS backend origin. Markus stores call status and duration, not call transcripts; Vapi may retain call artifacts according to your Vapi account settings. Test calls require confirmation and provider charges may apply. Consent, ownership verification, quiet hours and a rolling daily call cap are enforced by the backend. Automatic project/reminder-triggered calls are not enabled yet.
+
 ## Deploy
 1. **MongoDB Atlas**: create a cluster and a database user; allow Render's outbound IPs (or `0.0.0.0/0` with a strong password); copy the connection string.
 2. **GitHub**: push this folder.
@@ -65,4 +78,4 @@ Render's free tier sleeps when idle, so reminders only fire while the server is 
 - Reminders are checked every 15 seconds by the API process while it is running.
 - Voice quality, languages and speech recognition accuracy depend on your browser and OS.
 - The Web Speech API does not provide audio levels, so the orb waveform is an animation cue, not a live meter.
-- This project was assembled without the ability to install packages or run a browser in the build environment. Backend unit tests pass and all source files parse and resolve, but please run `npm install`, `npm test` and `npm run build` yourself and report any issue.
+- Real phone calls require a valid Vapi private key, an outbound-capable phone number, a configured assistant, and a public HTTPS webhook URL; calls were not made during local validation.

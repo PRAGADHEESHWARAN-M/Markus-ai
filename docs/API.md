@@ -64,5 +64,21 @@ Actions: `open_url {url}` (host must be in approved sites) · `copy_text {text}`
 `open_app {name}` and `organize_files {folder}` (desktop companion, its own allow-list) · `run_workflow {name}`.
 No arbitrary shell commands exist.
 
+## Calling Center (Vapi)
+Authenticated endpoints use the configured Vapi assistant and outbound phone number. Phone numbers require explicit consent and spoken-code verification before test or manual calls.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/calling` | settings, Vapi configuration status, recent calls |
+| POST | `/calling/register-number` | `{phoneNumber, consent:true}`; initiates ownership verification |
+| POST | `/calling/verify-number` | `{code}` |
+| PUT | `/calling/settings` | language, quiet hours and daily call limit |
+| POST | `/calling/test-call` | real test call |
+| POST | `/calling/call-now` | `{message}`; real user-requested call |
+| POST | `/calling/pause` | disables automatic calls |
+| POST | `/calling/opt-out` | revokes phone-call consent |
+
+Vapi calls the per-call secret callback at `/calling/webhooks/vapi/:token`. Vapi private keys remain server-side.
+
 ## Socket.IO
 Connect with `auth: {token}`. Server emits `reminder:due {id,title,scheduledAt}` and `companion:status {online}`.

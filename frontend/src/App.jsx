@@ -14,6 +14,7 @@ const Reminders = lazy(() => import('./pages/Reminders.jsx'))
 const WebSearch = lazy(() => import('./pages/WebSearch.jsx'))
 const Settings = lazy(() => import('./pages/Settings.jsx'))
 const Profile = lazy(() => import('./pages/Profile.jsx'))
+const CallingCenter = lazy(() => import('./pages/CallingCenter.jsx'))
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="reminders" element={<Reminders />} />
           <Route path="search" element={<WebSearch />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="calling" element={<CallingCenter />} />
           <Route path="profile" element={<Profile />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />

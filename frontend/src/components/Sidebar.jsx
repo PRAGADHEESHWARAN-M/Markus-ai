@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import { Plus, LayoutDashboard, MessageSquare, Brain, ListChecks, BellRing, Globe, Settings, User, X, LogOut } from 'lucide-react'
+import { Plus, LayoutDashboard, MessageSquare, Brain, ListChecks, BellRing, Globe, Settings, User, X, LogOut, PhoneCall } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 
 const NAV = [
@@ -9,6 +9,7 @@ const NAV = [
   { to: '/app/tasks', icon: ListChecks, label: 'Tasks' },
   { to: '/app/reminders', icon: BellRing, label: 'Reminders' },
   { to: '/app/search', icon: Globe, label: 'Web Search' },
+  { to: '/app/calling', icon: PhoneCall, label: 'Calling Center' },
   { to: '/app/settings', icon: Settings, label: 'Settings' },
 ]
 
