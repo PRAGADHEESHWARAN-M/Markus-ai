@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+    <title>Markus AI Companion</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./renderer.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div>
+          <p class="eyebrow">MARKUS AI</p>
+          <h1>Desktop Companion</h1>
+        </div>
+      </header>
+
+      <section class="status-card" aria-live="polite">
+        <div id="status-dot" class="status-dot"></div>
+        <div>
+          <p id="status-label" class="status-label">Loading connection…</p>
+          <p id="status-message" class="status-message"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Connect to Markus</h2>
+        <p class="help">Create a companion token in Markus → Settings. Tokens are stored encrypted by Windows after connection.</p>
+        <form id="connect-form">
+          <label for="server">Backend URL</label>
+          <input id="server" name="server" type="url" value="https://markus-ai.onrender.com" autocomplete="url" required>
+          <label for="token">Companion token</label>
+          <input id="token" name="token" type="password" autocomplete="off" spellcheck="false" required>
+          <button id="connect-button" class="primary" type="submit">Connect and save securely</button>
+        </form>
+        <button id="disconnect-button" class="secondary" type="button" hidden>Disconnect and forget token</button>
+      </section>
+
+      <section class="card">
+        <h2>Local permissions</h2>
+        <p class="help">Markus can only open apps and organize files in the allow-list on this computer. No shell commands are run.</p>
+        <button id="config-button" class="secondary" type="button">Edit approved apps and folders</button>
+      </section>
+
+      <section class="card">
+        <div class="activity-header">
+          <h2>Recent activity</h2>
+          <button id="open-markus" class="text-button" type="button">Open Markus</button>
+        </div>
+        <p id="activity-empty" class="help">Approved local actions will appear here.</p>
+        <ul id="activity-list" class="activity-list"></ul>
+      </section>
+      <p id="notice" class="notice" role="status"></p>
+    </main>
+  </body>
+</html>

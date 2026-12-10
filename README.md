@@ -37,12 +37,25 @@ Generate a JWT secret: `node -e "console.log(require('crypto').randomBytes(48).t
 Tests: `cd backend && npm test`. Production build check: `cd frontend && npm run build`.
 
 ## Desktop companion (optional)
+
+To install the Windows desktop companion, open a terminal in `companion/` and run:
+
+```powershell
+npm install
+npm run dist:win
+```
+
+Run the generated `companion/dist/Markus-AI-Companion-Setup-1.0.0.exe` installer. The app stays in the system tray; its window lets you connect to Markus, open the app allow-list, and inspect recent local actions. It connects to the deployed Markus backend by default. Generate a companion token in Markus → Settings and enter it in the desktop app. The token is encrypted using Windows secure storage and is never shown again after saving.
+
+The first launch copies `companion.config.example.json` to the app's per-user data folder. Edit the approved app commands and `organizeRoots` from the companion window. Only allow-listed apps can be started, no shell is used, and file organization is limited to the configured roots. Closing the window hides the app in the tray; use the tray menu to disconnect, forget the saved token, or quit.
+
+The older command-line connector is still available:
+
 ```bash
-cd companion && npm install
+cd companion && npm install --omit=dev
 cp companion.config.example.json companion.config.json   # edit the approved apps / folders
 MARKUS_COMPANION_TOKEN=<token from Settings> npm start
 ```
-The companion only runs apps listed in its own config (no shell) and only organises folders under `organizeRoots`.
 
 ## Phone companion (Vapi)
 The Calling Center can initiate real outbound calls to a phone number only after explicit consent and a successful spoken-code ownership verification. Calls use the configured Vapi assistant and phone number; Vapi handles the live voice conversation, speech recognition and synthesis. Phone calls run from the backend and do not depend on the desktop companion.

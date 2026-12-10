@@ -2,7 +2,52 @@
   "name": "markus-ai-companion",
   "version": "1.0.0",
   "private": true,
+  "description": "Windows tray companion for Markus AI",
   "type": "module",
-  "scripts": { "start": "node companion.js" },
-  "dependencies": { "socket.io-client": "^4.8.1" }
+  "main": "main.js",
+  "scripts": {
+    "start": "node companion.js",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.markusai.companion",
+    "productName": "Markus AI Companion",
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "agent.js",
+      "actions.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "companion.config.example.json",
+        "to": "companion.config.example.json"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Markus-AI-Companion-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
 }
